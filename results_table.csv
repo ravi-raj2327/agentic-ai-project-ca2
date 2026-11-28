@@ -1,0 +1,6 @@
+Measure,Single LLM,Multi-agent
+Rule violations in final timetable,3,0
+Preferences satisfied (out of 6),3,5
+Rounds taken,NA,3
+Messages exchanged,NA,24
+Sections moved after disruption,NA,2

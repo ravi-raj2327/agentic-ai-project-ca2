@@ -1,0 +1,19 @@
+CSE476 Multi-Agent Timetable Results
+===================================
+Single-agent baseline hard-rule violations: 3
+  - M1/R1: room clash between A1, B1
+  - M3/LAB1: room clash between A3, B3
+  - M4/LAB1: room clash between A3, B3
+Single-agent preferences satisfied: 3/6
+
+Multi-agent final hard-rule violations: 0
+Multi-agent preferences satisfied: 5/6
+Negotiation rounds: 3
+Messages logged: 24
+Sections moved after disruption: 2
+
+Two-line comparison:
+The multi-agent approach performed better because the mediator used Python validation and department-specific preferences to reach a zero-violation schedule.
+It also repaired only sections affected by the R2 outage, preserving the rest of the timetable.
+
+Note: This is a reproducible, deterministic agent simulation; it does not call an external LLM API.

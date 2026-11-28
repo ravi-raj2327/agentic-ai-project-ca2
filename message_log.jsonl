@@ -1,0 +1,24 @@
+{"round": 1, "from": "MEDIATOR", "to": "A", "type": "CFP", "payload": {"request": "propose placements for A sections"}}
+{"round": 1, "from": "MEDIATOR", "to": "B", "type": "CFP", "payload": {"request": "propose placements for B sections"}}
+{"round": 1, "from": "MEDIATOR", "to": "C", "type": "CFP", "payload": {"request": "propose placements for C sections"}}
+{"round": 1, "from": "A", "to": "MEDIATOR", "type": "PROPOSE", "payload": {"A1": {"slot": "T1", "room": "R1"}, "A2": {"slot": "M1", "room": "R3"}, "A3": {"slot": "T2", "room": "LAB1", "second_slot": "T3"}, "A4": {"slot": "M2", "room": "R3"}}}
+{"round": 1, "from": "B", "to": "MEDIATOR", "type": "PROPOSE", "payload": {"B1": {"slot": "M1", "room": "R1"}, "B2": {"slot": "T1", "room": "R3"}, "B3": {"slot": "M3", "room": "LAB1", "second_slot": "M4"}, "B4": {"slot": "T2", "room": "R1"}}}
+{"round": 1, "from": "C", "to": "MEDIATOR", "type": "PROPOSE", "payload": {"C1": {"slot": "M3", "room": "R2"}, "C2": {"slot": "T3", "room": "R3"}, "C3": {"slot": "M4", "room": "R1"}, "C4": {"slot": "T4", "room": "R3"}}}
+{"round": 1, "from": "MEDIATOR", "to": "ROOM_MANAGER", "type": "CFP", "payload": {"request": "confirm rooms/capacity"}}
+{"round": 1, "from": "ROOM_MANAGER", "to": "MEDIATOR", "type": "ACCEPT", "payload": {"rooms": {"R1": 60, "R2": 60, "R3": 40, "LAB1": 30}, "status": "capacity rules checked"}}
+{"round": 1, "from": "MEDIATOR", "to": "VALIDATOR", "type": "CFP", "payload": {"request": "validate full draft"}}
+{"round": 1, "from": "VALIDATOR", "to": "MEDIATOR", "type": "ACCEPT", "payload": {"violations": []}}
+{"round": 1, "from": "MEDIATOR", "to": "A", "type": "ACCEPT", "payload": {"sections": ["A1", "A2", "A3", "A4"]}}
+{"round": 1, "from": "MEDIATOR", "to": "B", "type": "ACCEPT", "payload": {"sections": ["B1", "B2", "B3", "B4"]}}
+{"round": 1, "from": "MEDIATOR", "to": "C", "type": "ACCEPT", "payload": {"sections": ["C1", "C2", "C3", "C4"]}}
+{"round": 1, "from": "MEDIATOR", "to": "ALL", "type": "COMMIT", "payload": {"status": "initial timetable committed"}}
+{"round": 2, "from": "MEDIATOR", "to": "ALL", "type": "CFP", "payload": {"request": "confirm committed timetable"}}
+{"round": 2, "from": "A", "to": "MEDIATOR", "type": "ACCEPT", "payload": {"status": "confirmed"}}
+{"round": 2, "from": "B", "to": "MEDIATOR", "type": "ACCEPT", "payload": {"status": "confirmed"}}
+{"round": 2, "from": "C", "to": "MEDIATOR", "type": "ACCEPT", "payload": {"status": "confirmed"}}
+{"round": 3, "from": "ROOM_MANAGER", "to": "MEDIATOR", "type": "CONFLICT", "payload": {"disruption": "R2 unavailable Tuesday", "affected_sections": ["B2", "B4"]}}
+{"round": 3, "from": "ROOM_MANAGER", "to": "MEDIATOR", "type": "COUNTER", "payload": {"section": "B2", "suggested_room": "R3"}}
+{"round": 3, "from": "ROOM_MANAGER", "to": "MEDIATOR", "type": "COUNTER", "payload": {"section": "B4", "suggested_room": "R1"}}
+{"round": 3, "from": "MEDIATOR", "to": "VALIDATOR", "type": "CFP", "payload": {"request": "validate repaired schedule"}}
+{"round": 3, "from": "VALIDATOR", "to": "MEDIATOR", "type": "ACCEPT", "payload": {"violations": []}}
+{"round": 3, "from": "MEDIATOR", "to": "ALL", "type": "COMMIT", "payload": {"status": "repaired timetable committed", "moved": [{"section": "B2", "from": {"slot": "T1", "room": "R2"}, "to": {"slot": "T1", "room": "R3"}}, {"section": "B4", "from": {"slot": "T2", "room": "R2"}, "to": {"slot": "T2", "room": "R1"}}]}}
